@@ -2,182 +2,141 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Kazım Anıl AYDIN | [ Think &amp; Do ]</title>
-    <meta name="description" content="Kazım Anıl Aydın — engineer, developer, thinker. [ Think &amp; Do ] · levántarse y brillar." />
+    <meta name="description" content="Kazım Anıl Aydın: engineer, developer, thinker. Think &amp; Do." />
     <meta name="author" content="Kazım Anıl Aydın" />
-    <meta name="theme-color" content="#020611" />
+    <meta name="theme-color" content="#0d1117" />
     <meta property="og:title" content="Kazım Anıl AYDIN | [ Think &amp; Do ]" />
     <meta property="og:description" content="Engineer · Developer · Thinker. Follow the white rabbit." />
     <meta property="og:type" content="website" />
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/orbitron-900.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <canvas id="rain" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-
-    <header class="topbar">
-      <a class="brand" href="#profile" aria-label="Home">
-        <span class="brand-mark">K<span class="lam">V</span></span>
-        <span class="brand-name">kazimanilaydin</span>
-      </a>
-      <nav class="tabs" role="tablist" aria-label="Sections">
-        <a role="tab" href="#profile" data-tab="profile">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" /></svg>
-          <span>Profile</span>
-        </a>
-        <a role="tab" href="#network" data-tab="network">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
-          <span>Network</span>
-        </a>
-        <a role="tab" href="#links" data-tab="links">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></svg>
-          <span>Links</span>
-        </a>
-        <span class="tab-ink" aria-hidden="true"></span>
-      </nav>
-      <div class="clock" title="Local time in Türkiye"><i class="dot"></i><span id="clock">TR --:--:--</span></div>
-    </header>
-
-    <main>
-      <!-- ================================================================ PROFILE -->
-      <section id="view-profile" data-view="profile" class="view" role="tabpanel" aria-label="Profile">
-        <div class="hero hud">
-          <p class="hero-sys"><span>SYS://KAZIMANILAYDIN</span><i class="dot"></i></p>
-          <p class="hero-sys right">TR · UTC+03:00 · EST. 2016</p>
-          <h1 class="name" id="name" aria-label="Kazım Anıl Aydın">KΛZIM ΛNIL ΛYDIN</h1>
-          <p class="motto">[ THINK &amp; DO ]</p>
-          <p class="roles">ENGINEER · DEVELOPER · THINKER</p>
-          <p class="typer" aria-live="polite"><span class="prompt">❯</span><span id="typed"></span><span class="caret"></span></p>
-          <div class="hero-cta">
-            <a class="btn" href="#network">Open network <span aria-hidden="true">⟶</span></a>
-            <a class="btn ghost" href="#links">Contact</a>
+    <main class="sheet">
+      <div class="frame">
+        <header class="view identity">
+          <div class="identity-head">
+            <p class="cap a-fade">VIEW A · IDENTITY</p>
+            <p class="pencil a-wipe" style="--d: 1.2s">think first, then do.</p>
           </div>
-          <svg class="rabbit" id="rabbit" viewBox="0 0 100 120" aria-hidden="true"></svg>
-          <div class="floor" aria-hidden="true"></div>
-        </div>
-
-        <div class="about-grid">
-          <article class="term">
-            <div class="term-bar"><i></i><i></i><i></i><span>anil@think-and-do: ~ — zsh</span></div>
-            <div class="term-body">
-              <p class="cmd"><b>anil@think-and-do</b>:~$ <span class="cmd-typed">neofetch</span></p>
-              <div class="fetch">
-                <svg class="pixel-rabbit" id="pixel-rabbit" viewBox="0 0 200 232" aria-hidden="true"></svg>
-                <div>
-                  <p class="fetch-host"><b>anil@think-and-do</b></p>
-                  <p class="fetch-hr">─────────────────</p>
-                  <dl class="fetch-list">
-                    <div><dt>Name</dt><dd>Kazım Anıl Aydın</dd></div>
-                    <div><dt>Roles</dt><dd>Engineer · Developer · Thinker</dd></div>
-                    <div><dt>Field</dt><dd>Industrial Engineering</dd></div>
-                    <div><dt>Edu</dt><dd>Ordu Uni. · 19 Mayıs Uni. · Amasya Uni. · Vilnius Uni.</dd></div>
-                    <div><dt>Stack</dt><dd>Vue · Nuxt · React · Node.js · Python · Go</dd></div>
-                    <div><dt>Interests</dt><dd>AI · Data Mining · Robotics · Cryptography · Electronics</dd></div>
-                    <div><dt>OS</dt><dd>macOS · Windows · Linux</dd></div>
-                    <div><dt>Music</dt><dd>Rap · Hip-Hop · Pop</dd></div>
-                    <div><dt>Movies</dt><dd>Sci-Fi · Adventure · Action · Comedy</dd></div>
-                    <div><dt>Loves</dt><dd>Travel (nature &amp; seaside) · Animals · Books</dd></div>
-                    <div><dt>Motto</dt><dd>Think &amp; Do · levántarse y brillar</dd></div>
-                    <div><dt>Status</dt><dd>Follow the white rabbit 🐇</dd></div>
-                  </dl>
-                  <p class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
-                </div>
-              </div>
-              <p class="cmd"><b>anil@think-and-do</b>:~$ <span class="caret"></span></p>
+          <div class="nameplate">
+            <h1 class="name a-wipe" style="--d: 0.15s">KAZIM ANIL AYDIN</h1>
+            <div class="dim">
+              <i class="tick a-fade" style="--d: 1.25s"></i><i class="head left a-fade" style="--d: 1.25s"></i><i class="rule a-grow from-right" style="--d: 0.9s"></i>
+              <p class="roles a-fade" style="--d: 0.7s">ENGINEER · DEVELOPER · THINKER</p>
+              <i class="rule a-grow from-left" style="--d: 0.9s"></i><i class="head right a-fade" style="--d: 1.25s"></i><i class="tick a-fade" style="--d: 1.25s"></i>
             </div>
-          </article>
+          </div>
+        </header>
 
-          <aside class="side-stack">
-            <div class="panel hud hello">
-              <h3 class="panel-title">HELLO.EXE <small id="hello-count"></small></h3>
-              <p class="hello-word" id="hello-word">Hello</p>
-              <p class="panel-cap">[ Think &amp; Do ]</p>
+        <section class="view process">
+          <h2 class="cap a-fade">FIG. 1 · PROCESS FLOW, ASME CHART SYMBOLS</h2>
+          <div class="flow">
+            <ol class="stations">
+            <li class="station" style="--k: 0">
+              <span class="box"><span class="no">01</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" pathLength="1" x="7" y="7" width="34" height="34" /></svg><span class="lbl">THINK</span></span><span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="station" style="--k: 1">
+              <span class="box"><span class="no">02</span><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ink" pathLength="1" cx="24" cy="24" r="18" /></svg><span class="lbl">DESIGN</span></span><span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="station" style="--k: 2">
+              <span class="box"><span class="no">03</span><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="ink" pathLength="1" x="6" y="6" width="36" height="36" /><circle class="ink" pathLength="1" cx="24" cy="24" r="18" /></svg><span class="lbl">BUILD</span></span><span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="station" style="--k: 3">
+              <span class="box"><span class="no">04</span><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" pathLength="1" d="M5 18h22V9l16 15-16 15v-9H5z" /></svg><span class="lbl">SHIP</span></span><span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="station" style="--k: 4">
+              <span class="box"><span class="no">05</span><svg viewBox="0 0 48 48" aria-hidden="true"><path class="ink" pathLength="1" d="M6 9h36L24 41z" /></svg><span class="lbl">LEARN</span></span>
+            </li>
+            </ol>
+            <div class="loop a-fade" style="--d: 1.3s">
+              <svg aria-hidden="true"><line x1="100%" y1="0" x2="100%" y2="48" /><line x1="100%" y1="48" x2="0" y2="48" /><line x1="0" y1="48" x2="0" y2="5" /><path class="tip" d="M-4 9 0 1 4 9z" /></svg>
+              <p class="repeat">REPEAT</p>
             </div>
-            <div class="panel hud quick">
-              <h3 class="panel-title">QUICK FACTS <span class="chev" aria-hidden="true">››</span></h3>
-              <ul class="kv">
-                <li><span>Based in</span><b>Türkiye</b></li>
-                <li><span>Local time</span><b data-local-time>--:--</b></li>
-                <li><span>On GitHub since</span><b>2016</b></li>
-                <li><span>Motto</span><b>Think &amp; Do</b></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-
-        <section class="stack" aria-labelledby="stack-title">
-          <h2 class="section-title" id="stack-title"><span>~/stack</span> ls -la</h2>
-          <div class="stack-grid" id="stack-grid"></div>
+            <span class="token" aria-hidden="true"></span>
+          </div>
         </section>
-      </section>
 
-      <!-- ================================================================ NETWORK -->
-      <section id="view-network" data-view="network" class="view" role="tabpanel" aria-label="Network">
-        <h2 class="net-title">GLOBAL CONNECTIVITY</h2>
-
-        <div class="stage">
-          <aside class="side">
-            <div class="panel hud">
-              <h3 class="panel-title">ROUTES // FROM ORDU <span class="chev" aria-hidden="true">››</span></h3>
-              <ul class="routes" id="routes"></ul>
-              <p class="panel-cap">select a route to fly there</p>
-            </div>
-            <div class="panel hud hello small">
-              <h3 class="panel-title">HELLO.EXE</h3>
-              <p class="hello-word" data-hello>Hello</p>
-            </div>
-          </aside>
-
-          <div class="globe-wrap">
-            <div class="globe-halo" aria-hidden="true"></div>
-            <div id="globe" aria-label="Rotating 3D globe with arcs from Türkiye to the world. Drag to rotate."></div>
-            <div class="platform" aria-hidden="true"><i></i><i></i><i></i></div>
-            <p class="globe-hint">drag to rotate</p>
+        <section class="view parts">
+          <div class="bom-col">
+            <h2 class="cap a-fade" id="bom">BILL OF MATERIALS</h2>
+            <table class="bom a-down" style="--d: 0.15s" aria-labelledby="bom">
+              <thead>
+                <tr><th scope="col">ITEM</th><th scope="col">GROUP</th><th scope="col">PARTS</th><th scope="col">QTY</th></tr>
+              </thead>
+              <tbody>
+              <tr><td>1</td><th scope="row">Frontend</th><td>JavaScript, TypeScript, Vue, Nuxt, React</td><td>5</td></tr>
+              <tr><td>2</td><th scope="row">Backend</th><td>Node.js, Express, Python, Flask, Go</td><td>5</td></tr>
+              <tr><td>3</td><th scope="row">Data</th><td>MySQL, PostgreSQL, MongoDB, R, Jupyter</td><td>5</td></tr>
+              <tr><td>4</td><th scope="row">Systems</th><td>macOS, Windows, Linux, Git, Bash</td><td>5</td></tr>
+              </tbody>
+            </table>
           </div>
+          <figure class="fig2">
+            <svg role="img" aria-label="Side elevation drawing of a white rabbit with height and width dimension lines" width="264" height="232" viewBox="0 0 264 232" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="a-fade" style="--d: 0.1s" stroke="#a9c4f0" stroke-width="0.9">
+                <path d="M133 4V206" stroke-dasharray="12 3 2 3" />
+                <path d="M40 12V187M34 12H46M34 187H46M46 12H150M46 187H98" />
+                <path d="M73 212H200M73 206V218M200 206V218M73 150V206M200 100V206" />
+                <path d="M182 30L214 12H252" />
+              </g>
+              <g stroke="#eaf2ff" stroke-width="1.5">
+                <ellipse class="ink" pathLength="1" style="--d: 0.30s" cx="133" cy="142" rx="46.5" ry="40.5" />
+                <ellipse class="ink" pathLength="1" style="--d: 0.42s" cx="119.5" cy="151" rx="34.5" ry="31.5" />
+                <ellipse class="ink" pathLength="1" style="--d: 0.54s" cx="163" cy="121" rx="22.5" ry="28.5" />
+                <ellipse class="ink" pathLength="1" style="--d: 0.66s" cx="173.5" cy="86.5" rx="27" ry="22.5" />
+                <ellipse class="ink" pathLength="1" style="--d: 0.78s" cx="154" cy="46" rx="12" ry="31.5" transform="rotate(-16 154 46)" />
+                <ellipse class="ink" pathLength="1" style="--d: 0.90s" cx="176.5" cy="43" rx="12" ry="31.5" transform="rotate(4 176.5 43)" />
+                <ellipse class="ink" pathLength="1" style="--d: 1.02s" cx="86.5" cy="136" rx="13.5" ry="13.5" />
+                <ellipse class="ink" pathLength="1" style="--d: 1.14s" cx="175" cy="175" rx="16.5" ry="9" />
+                <ellipse class="ink" pathLength="1" style="--d: 1.26s" cx="127" cy="178" rx="36" ry="9" />
+              </g>
+              <circle class="a-fade" style="--d: 1.6s" cx="184" cy="82" r="4" fill="#eaf2ff" />
+              <g class="a-fade" style="--d: 0.5s" fill="#a9c4f0" font-size="11">
+                <text x="26" y="103" text-anchor="middle" transform="rotate(-90 26 103)">120</text>
+                <text x="136.5" y="228" text-anchor="middle">100</text>
+                <text x="216" y="8">EAR ×2</text>
+              </g>
+            </svg>
+            <figcaption class="cap a-fade" style="--d: 0.3s">FIG. 2 · WHITE RABBIT</figcaption>
+          </figure>
+        </section>
 
-          <aside class="side">
-            <div class="panel hud node">
-              <h3 class="panel-title">NODE // TR <span class="chev" aria-hidden="true">››</span></h3>
-              <div class="node-body">
-                <div class="radar" aria-hidden="true"><i></i></div>
-                <ul class="kv small">
-                  <li><span>GEO</span><b>41.0°N 37.9°E</b></li>
-                  <li><span>ZONE</span><b>UTC+03:00</b></li>
-                  <li><span>LOCAL</span><b data-local-time>--:--</b></li>
-                  <li><span>SINCE</span><b>2016</b></li>
-                </ul>
-              </div>
+        <footer class="view foot">
+          <div class="notes-col">
+            <h2 class="cap a-fade">GENERAL NOTES</h2>
+            <ol class="notes">
+              <li class="a-fade" style="--d: 0.20s">FIELD: INDUSTRIAL ENGINEERING.</li>
+              <li class="a-fade" style="--d: 0.35s">EDUCATION: ORDU, ONDOKUZ MAYIS, AMASYA AND VILNIUS UNIVERSITIES.</li>
+              <li class="a-fade" style="--d: 0.50s">INTERESTS: AI, DATA MINING, ROBOTICS, CRYPTOGRAPHY, ELECTRONICS.</li>
+              <li class="a-fade" style="--d: 0.65s">OFF DUTY: RAP AND HIP-HOP, SCI-FI FILMS, TRAVEL, NATURE AND THE SEASIDE.</li>
+            </ol>
+            <p class="pencil a-wipe" style="--d: 0.9s">follow the white rabbit (fig. 2)</p>
+          </div>
+          <dl class="title-block a-fade" style="--d: 0.3s">
+            <div class="w4"><dt>TITLE</dt><dd class="big">THINK &amp; DO</dd></div>
+            <div class="w2"><dt>DRAWN BY</dt><dd>K. A. AYDIN</dd></div>
+            <div class="w2"><dt>LOCATION</dt><dd>TÜRKİYE</dd></div>
+            <div class="w4 refs">
+              <dt>REFERENCES</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/kazimanilaydin">LINKEDIN</a>
+                <a href="https://medium.com/@kazimanilaydin">MEDIUM</a>
+                <a href="https://github.com/kazimanilaydin">GITHUB</a>
+              </dd>
             </div>
-            <div class="panel hud signal">
-              <h3 class="panel-title">SIGNAL <i class="dot" aria-hidden="true"></i></h3>
-              <p class="signal-big">THINK &amp; DO</p>
-              <p class="panel-cap">levántarse y brillar</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- ================================================================ LINKS -->
-      <section id="view-links" data-view="links" class="view" role="tabpanel" aria-label="Links">
-        <div class="contact">
-          <svg class="rabbit static" id="rabbit-links" viewBox="0 0 100 120" aria-hidden="true"></svg>
-          <h2 class="contact-title">Contact me…!</h2>
-          <p class="contact-sub">Knock, knock. <span class="muted">Pick a door.</span></p>
-          <div class="link-grid" id="link-grid"></div>
-          <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
-        </div>
-      </section>
+            <div><dt>DWG NO.</dt><dd>KAA-01</dd></div>
+            <div><dt>SINCE</dt><dd>2016</dd></div>
+            <div><dt>SHEET</dt><dd>1 OF 1</dd></div>
+            <div><dt>REV</dt><dd>A</dd></div>
+          </dl>
+        </footer>
+      </div>
     </main>
-
-    <footer class="footer">
-      <p class="footer-big">THINK &amp; DO</p>
-      <p>levántarse y brillar · © <span id="year">2026</span> Kazım Anıl Aydın</p>
-    </footer>
-
-    <script type="module" src="js/app.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

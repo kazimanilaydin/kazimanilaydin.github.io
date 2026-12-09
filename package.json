@@ -4,13 +4,13 @@
   "type": "module",
   "description": "kazimanilaydin.github.io — Think & Do",
   "scripts": {
-    "build:icons": "node tools/build-icons.mjs",
-    "serve": "npx --yes http-server -c-1 -p 8080 ."
+    "serve": "npx --yes http-server -c-1 -p 8080 .",
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "simple-icons": "^16.33.0"
+    "playwright": "1.63.0"
   }
 }
