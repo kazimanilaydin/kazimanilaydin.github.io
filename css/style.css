@@ -254,6 +254,24 @@ a:hover { text-decoration-color: var(--pencil); text-decoration-thickness: 2px; 
   .flow { --b: 84px; }
   .bom-col { flex: 0 0 470px; }
 }
+/* A wide screen gets one landscape sheet that fills the window */
+@supports (zoom: tan(atan2(1px, 1px))) {
+  @media (min-width: 1180px) and (min-aspect-ratio: 4/3) {
+    .sheet {
+      --s: tan(atan2(100vw - 66px, 1560px));
+      zoom: var(--s);
+      width: 1560px; max-width: none;
+      min-height: calc((100vh - 48px) / var(--s));
+    }
+    .frame { display: grid; grid-template-columns: 764px minmax(0, 1fr); column-gap: 48px; align-content: space-between; }
+    .identity { grid-area: 1 / 1; }
+    .process { grid-area: 2 / 1; }
+    .parts { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+    .foot { grid-area: 3 / 1 / 4 / 3; }
+    .bom-col { flex: 1 1 306px; }
+    .parts, .foot { --t0: 1.2s; }
+  }
+}
 /* One column */
 @media (max-width: 779px) {
   .parts, .foot { flex-direction: column; align-items: stretch; }

@@ -87,12 +87,29 @@ test('the references open LinkedIn, Medium and GitHub', async () => {
   await close();
 });
 
-test('on a desktop the sheet has the size of the approved design, centred on the page', async () => {
-  const { page, close } = await open({ width: 1440, height: 900 });
+test('in a narrow desktop window the sheet has the size of the approved design, centred on the page', async () => {
+  const { page, close } = await open({ width: 1100, height: 900 });
   const box = await page.$eval('.sheet', (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width, r.height]; });
-  assert.deepEqual(box, [296, 24, 848, 1232]);
+  assert.deepEqual(box, [126, 24, 848, 1232]);
   await close();
 });
+
+for (const [width, height] of [[1440, 800], [1920, 1000], [1280, 720]]) {
+  test(`a ${width}x${height} screen is filled by one landscape sheet, with nothing to scroll`, async () => {
+    const { page, close } = await open({ width, height });
+    const found = await page.evaluate(() => {
+      const r = document.querySelector('.sheet').getBoundingClientRect();
+      const inside = [...document.querySelectorAll('.view')].every((v) => { const b = v.getBoundingClientRect(); return b.top >= r.top && b.bottom <= r.bottom && b.left >= r.left && b.right <= r.right; });
+      const apart = (a, b) => { const p = document.querySelector(a).getBoundingClientRect(), q = document.querySelector(b).getBoundingClientRect(); return p.right <= q.left || q.right <= p.left || p.bottom <= q.top || q.bottom <= p.top; };
+      return { left: Math.round(r.left), right: Math.round(innerWidth - r.right), top: Math.round(r.top), bottom: Math.round(innerHeight - r.bottom),
+        scrolls: document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth, inside,
+        apart: apart('.process', '.parts') && apart('.identity', '.parts') && apart('.parts', '.foot') && apart('.process', '.foot') };
+    });
+    assert.ok(found.left >= 16 && found.left <= 40 && found.right >= 16 && found.right <= 40, JSON.stringify(found));
+    assert.deepEqual([found.top, found.bottom, found.scrolls, found.inside, found.apart], [24, 24, false, true, true], JSON.stringify(found));
+    await close();
+  });
+}
 
 for (const width of [320, 390, 768]) {
   test(`at ${width}px nothing scrolls sideways or leaves the frame`, async () => {
@@ -131,7 +148,7 @@ test('with motion reduced the whole sheet is there at once, and nothing moves', 
 });
 
 test('the sheet has drawn itself completely once it has been scrolled through', async () => {
-  const { page, close } = await open({ width: 1440, height: 900, still: false });
+  const { page, close } = await open({ width: 1100, height: 900, still: false });
   await page.waitForTimeout(4000);
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(1500);
@@ -140,7 +157,7 @@ test('the sheet has drawn itself completely once it has been scrolled through', 
 });
 
 test('the lower views are inked as they scroll into sight', async () => {
-  const { page, close } = await open({ width: 1440, height: 500, still: false });
+  const { page, close } = await open({ width: 1100, height: 500, still: false });
   const drawn = () => page.$eval('.fig2 .ink', (el) => 1 - parseFloat(getComputedStyle(el).strokeDashoffset));
   assert.equal(await drawn(), 0);
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -150,14 +167,26 @@ test('the lower views are inked as they scroll into sight', async () => {
 });
 
 test('the pointer carries a crosshair that reads its position and measures what it is over', async () => {
-  const { page, close } = await open({ width: 1440, height: 900, still: false });
+  const { page, close } = await open({ width: 1100, height: 900, still: false });
   await page.waitForTimeout(3500);
-  await page.mouse.move(296 + 400, 24 + 300);
+  await page.mouse.move(126 + 400, 24 + 300);
   assert.equal(await page.$eval('.coord', (el) => el.textContent), 'X 0400  Y 0300');
   await page.hover('.station:nth-child(2) .box');
   assert.match(await page.$eval('.coord', (el) => el.textContent), /W 84  H 104$/);
   await page.waitForTimeout(300);
   assert.equal(await page.$eval('.pick', (el) => getComputedStyle(el).opacity), '1');
+  await close();
+});
+
+test('on a scaled landscape sheet the crosshair still reads sheet units under the pointer', async () => {
+  const { page, close } = await open({ width: 1920, height: 1000, still: false });
+  await page.waitForTimeout(3500);
+  const r = await page.$eval('.sheet', (el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.width]; });
+  const scale = r[2] / 1560;
+  await page.mouse.move(r[0] + 400 * scale, r[1] + 300 * scale);
+  assert.match(await page.$eval('.coord', (el) => el.textContent), /^X 0400  Y 0300/);
+  const line = await page.$eval('.cross.v', (el) => el.getBoundingClientRect().left);
+  assert.ok(Math.abs(line - (r[0] + 400 * scale)) < 1.5, String(line));
   await close();
 });
 

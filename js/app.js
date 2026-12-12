@@ -23,6 +23,8 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const sheet = document.querySelector('.sheet');
   const clamp = (v) => Math.max(0, Math.min(1, v));
+  // On a wide screen the sheet is scaled to the window; pointer positions are turned back into sheet units.
+  const scale = () => sheet.currentCSSZoom ?? (sheet.getBoundingClientRect().width / sheet.offsetWidth || 1);
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const h = Object.assign(document.createElement('i'), { className: 'cross h' });
@@ -32,15 +34,15 @@
     const eye = document.querySelector('.eye');
     const svg = document.querySelector('.fig2 svg');
     sheet.addEventListener('pointermove', (e) => {
-      const r = sheet.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const r = sheet.getBoundingClientRect(), z = scale();
+      const x = (e.clientX - r.left) / z, y = (e.clientY - r.top) / z, wide = r.width / z, tall = r.height / z;
       sheet.classList.add('aim');
       h.style.transform = `translateY(${y}px)`;
       v.style.transform = `translateX(${x}px)`;
       const over = e.target.closest?.('.box, .bom, .fig2 svg, .title-block, .name, .notes, .roles')?.getBoundingClientRect();
       tag.textContent = `X ${String(Math.round(x)).padStart(4, '0')}  Y ${String(Math.round(y)).padStart(4, '0')}`
-        + (over ? `  ·  W ${Math.round(over.width)}  H ${Math.round(over.height)}` : '');
-      const right = x + 14 + tag.offsetWidth > r.width - 16, low = y + 12 + tag.offsetHeight > r.height - 16;
+        + (over ? `  ·  W ${Math.round(over.width / z)}  H ${Math.round(over.height / z)}` : '');
+      const right = x + 14 + tag.offsetWidth > wide - 16, low = y + 12 + tag.offsetHeight > tall - 16;
       tag.style.transform = `translate(${right ? x - 14 - tag.offsetWidth : x + 14}px, ${low ? y - 12 - tag.offsetHeight : y + 12}px)`;
       const s = svg.getBoundingClientRect();
       const dx = e.clientX - (s.left + s.width * 184 / 264), dy = e.clientY - (s.top + s.height * 82 / 232);
@@ -51,7 +53,7 @@
   }
 
   const parts = document.querySelector('.parts'), foot = document.querySelector('.foot');
-  parts.classList.add('scrub'); foot.classList.add('scrub');
+
   const table = document.querySelector('.bom'), figure = document.querySelector('.fig2');
   const strokes = [...figure.querySelectorAll('.ink')];
   const soft = [...figure.querySelectorAll('.a-fade')];
@@ -60,7 +62,13 @@
   // What sits at the very end of the page can never climb the screen, so the end of the scroll finishes it.
   const left = () => document.documentElement.scrollHeight - scrollY - innerHeight;
   const seen = (el, span = 0.55) => clamp(Math.max((innerHeight * 0.96 - el.getBoundingClientRect().top) / (innerHeight * span), 1 - left() / (innerHeight * 0.25)));
+  const fits = matchMedia('(min-width: 1180px) and (min-aspect-ratio: 4/3)');
+  const all = [table, note, block, ...strokes, ...soft, ...notes];
   const paint = () => {
+    // The landscape sheet fits the window: nothing scrolls, so it simply draws itself when it opens.
+    const still = fits.matches && CSS.supports('zoom', 'tan(atan2(1px, 1px))');
+    parts.classList.toggle('scrub', !still); foot.classList.toggle('scrub', !still);
+    if (still) { all.forEach((el) => { el.style.clipPath = el.style.opacity = el.style.strokeDashoffset = ''; }); return; }
     const t = seen(table);
     table.style.clipPath = `inset(0 0 ${(1 - t) * 100}% 0)`;
     const f = seen(figure, 0.7);
@@ -88,14 +96,14 @@
     pick.setAttribute('aria-hidden', 'true'); sheet.append(pick);
     const TARGETS = '.box, .bom, .fig2 svg, .title-block, .name, .notes, .roles';
     sheet.addEventListener('pointermove', (e) => {
-      const n = name.getBoundingClientRect();
-      name.style.setProperty('--mx', `${e.clientX - n.left}px`);
-      name.style.setProperty('--my', `${e.clientY - n.top}px`);
+      const n = name.getBoundingClientRect(), z = sheet.currentCSSZoom ?? (sheet.getBoundingClientRect().width / sheet.offsetWidth || 1);
+      name.style.setProperty('--mx', `${(e.clientX - n.left) / z}px`);
+      name.style.setProperty('--my', `${(e.clientY - n.top) / z}px`);
       const hit = e.target.closest?.(TARGETS);
       if (hit) {
         const s = sheet.getBoundingClientRect(), r = hit.getBoundingClientRect(), pad = 5;
-        pick.style.transform = `translate(${r.left - s.left - pad}px, ${r.top - s.top - pad}px)`;
-        pick.style.width = `${r.width + 2 * pad}px`; pick.style.height = `${r.height + 2 * pad}px`;
+        pick.style.transform = `translate(${(r.left - s.left) / z - pad}px, ${(r.top - s.top) / z - pad}px)`;
+        pick.style.width = `${r.width / z + 2 * pad}px`; pick.style.height = `${r.height / z + 2 * pad}px`;
         pick.classList.add('on');
       } else pick.classList.remove('on');
     });
