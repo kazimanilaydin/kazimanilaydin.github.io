@@ -116,7 +116,7 @@ for (const width of [320, 390, 768]) {
 }
 
 const hidden = () => [...document.querySelectorAll('body *')].filter((el) => {
-  if (el.closest('script,style,.token') || !el.getClientRects().length) return false;
+  if (el.closest('script,style,.token,.cross,.coord,.pick') || !el.getClientRects().length) return false;
   const s = getComputedStyle(el);
   return Number(s.opacity) < 1 || (s.clipPath !== 'none' && /100%/.test(s.clipPath)) || /matrix\(0, 0,/.test(s.transform)
     || (s.strokeDasharray === '1px' || s.strokeDasharray === '1') && parseFloat(s.strokeDashoffset) !== 0;
@@ -130,11 +130,61 @@ test('with motion reduced the whole sheet is there at once, and nothing moves', 
   await close();
 });
 
-test('the sheet has drawn itself completely a few seconds after it opens', async () => {
+test('the sheet has drawn itself completely once it has been scrolled through', async () => {
   const { page, close } = await open({ width: 1440, height: 900, still: false });
-  await page.waitForTimeout(6000);
+  await page.waitForTimeout(4000);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(1500);
   assert.deepEqual(await page.evaluate(hidden), []);
   await close();
+});
+
+test('the lower views are inked as they scroll into sight', async () => {
+  const { page, close } = await open({ width: 1440, height: 500, still: false });
+  const drawn = () => page.$eval('.fig2 .ink', (el) => 1 - parseFloat(getComputedStyle(el).strokeDashoffset));
+  assert.equal(await drawn(), 0);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  assert.equal(await drawn(), 1);
+  await close();
+});
+
+test('the pointer carries a crosshair that reads its position and measures what it is over', async () => {
+  const { page, close } = await open({ width: 1440, height: 900, still: false });
+  await page.waitForTimeout(3500);
+  await page.mouse.move(296 + 400, 24 + 300);
+  assert.equal(await page.$eval('.coord', (el) => el.textContent), 'X 0400  Y 0300');
+  await page.hover('.station:nth-child(2) .box');
+  assert.match(await page.$eval('.coord', (el) => el.textContent), /W 84  H 104$/);
+  await page.waitForTimeout(300);
+  assert.equal(await page.$eval('.pick', (el) => getComputedStyle(el).opacity), '1');
+  await close();
+});
+
+test('a step that is clicked calls the token to it', async () => {
+  const { page, close } = await open({ width: 1440, height: 900, still: false });
+  await page.waitForTimeout(3000);
+  await page.click('.station:nth-child(4) .box');
+  await page.waitForTimeout(900);
+  const [token, step] = await page.evaluate(() => ['.token', '.station:nth-child(4) svg'].map((s) => {
+    const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.left + r.width / 2); }));
+  assert.equal(token, step);
+  await close();
+});
+
+test('the rabbit keeps an eye on the pointer', async () => {
+  const { page, close } = await open({ width: 1440, height: 900, still: false });
+  await page.mouse.move(400, 400);
+  assert.notEqual(await page.$eval('.eye', (el) => getComputedStyle(el).transform), 'none');
+  await close();
+});
+
+test('on a touch screen there is no crosshair', async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto(origin + '/', { waitUntil: 'networkidle' });
+  assert.equal(await page.$('.cross'), null);
+  await context.close();
 });
 
 test('the page brings its own fonts and asks nothing of other servers', async () => {
