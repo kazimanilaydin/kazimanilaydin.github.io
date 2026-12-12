@@ -94,16 +94,16 @@ test('in a narrow desktop window the sheet has the size of the approved design, 
   await close();
 });
 
-for (const [width, height] of [[1440, 800], [1920, 1000], [1280, 720]]) {
+for (const [width, height] of [[1440, 800], [1920, 1000], [1280, 720], [1366, 650], [1536, 730], [2560, 1300], [1200, 620]]) {
   test(`a ${width}x${height} screen is filled by one landscape sheet, with nothing to scroll`, async () => {
     const { page, close } = await open({ width, height });
     const found = await page.evaluate(() => {
       const r = document.querySelector('.sheet').getBoundingClientRect();
-      const inside = [...document.querySelectorAll('.view')].every((v) => { const b = v.getBoundingClientRect(); return b.top >= r.top && b.bottom <= r.bottom && b.left >= r.left && b.right <= r.right; });
+      const inside = [...document.querySelectorAll('.identity, .process, .parts, .notes-col, .title-block')].every((v) => { const b = v.getBoundingClientRect(); return b.top >= r.top && b.bottom <= r.bottom && b.left >= r.left && b.right <= r.right; });
       const apart = (a, b) => { const p = document.querySelector(a).getBoundingClientRect(), q = document.querySelector(b).getBoundingClientRect(); return p.right <= q.left || q.right <= p.left || p.bottom <= q.top || q.bottom <= p.top; };
       return { left: Math.round(r.left), right: Math.round(innerWidth - r.right), top: Math.round(r.top), bottom: Math.round(innerHeight - r.bottom),
         scrolls: document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth, inside,
-        apart: apart('.process', '.parts') && apart('.identity', '.parts') && apart('.parts', '.foot') && apart('.process', '.foot') };
+        apart: apart('.process', '.parts') && apart('.identity', '.parts') && apart('.parts', '.title-block') && apart('.process', '.notes-col') && apart('.notes-col', '.title-block') };
     });
     assert.ok(found.left >= 16 && found.left <= 40 && found.right >= 16 && found.right <= 40, JSON.stringify(found));
     assert.deepEqual([found.top, found.bottom, found.scrolls, found.inside, found.apart], [24, 24, false, true, true], JSON.stringify(found));

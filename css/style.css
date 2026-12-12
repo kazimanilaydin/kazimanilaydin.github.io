@@ -254,21 +254,23 @@ a:hover { text-decoration-color: var(--pencil); text-decoration-thickness: 2px; 
   .flow { --b: 84px; }
   .bom-col { flex: 0 0 470px; }
 }
-/* A wide screen gets one landscape sheet that fills the window */
+/* A wide screen gets one landscape sheet, scaled so that all of it fits the window */
 @supports (zoom: tan(atan2(1px, 1px))) {
   @media (min-width: 1180px) and (min-aspect-ratio: 4/3) {
     .sheet {
-      --s: tan(atan2(100vw - 66px, 1560px));
+      --s: min(tan(atan2(100vw - 66px, 1560px)), tan(atan2(100vh - 48px, 772px)));
       zoom: var(--s);
-      width: 1560px; max-width: none;
+      width: calc((100vw - 66px) / var(--s)); max-width: none;
       min-height: calc((100vh - 48px) / var(--s));
     }
-    .frame { display: grid; grid-template-columns: 764px minmax(0, 1fr); column-gap: 48px; align-content: space-between; }
+    .frame { display: grid; grid-template-columns: 764px minmax(0, 1fr); column-gap: 56px; align-content: space-between; }
     .identity { grid-area: 1 / 1; }
     .process { grid-area: 2 / 1; }
-    .parts { grid-area: 1 / 2 / 3 / 3; align-self: center; }
-    .foot { grid-area: 3 / 1 / 4 / 3; }
-    .bom-col { flex: 1 1 306px; }
+    .parts { grid-area: 1 / 2 / 3 / 3; justify-content: flex-end; }
+    .foot { display: contents; }
+    .notes-col { grid-area: 3 / 1; align-self: end; }
+    .title-block { grid-area: 3 / 2; justify-self: end; align-self: end; }
+    .bom-col { flex: 0 1 470px; }
     .parts, .foot { --t0: 1.2s; }
   }
 }
